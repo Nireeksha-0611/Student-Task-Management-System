@@ -1,0 +1,27 @@
+
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                echo 'Checking out Student Task Management System'
+                checkout scm
+            }
+        }
+
+        stage('Build') {
+            steps {
+                echo 'Preparing Student Task Management System'
+                bat 'dir'
+            }
+        }
+
+        stage('Build Success') {
+            steps {
+                echo 'Jenkins pipeline executed successfully!'
+            }
+        }
+    }
+}
