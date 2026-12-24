@@ -28,4 +28,22 @@ pipeline {
             }
         }
     }
+
+    post {
+        success {
+            slackSend(
+                channel: '#jenkins-notifications',
+                color: 'good',
+                message: "SUCCESS: Student Task Management System build #${BUILD_NUMBER} completed successfully!"
+            )
+        }
+
+        failure {
+            slackSend(
+                channel: '#jenkins-notifications',
+                color: 'danger',
+                message: "FAILURE: Student Task Management System build #${BUILD_NUMBER} failed. Check Jenkins console output."
+            )
+        }
+    }
 }
