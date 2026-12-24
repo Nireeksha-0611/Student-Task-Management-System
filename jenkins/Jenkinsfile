@@ -11,16 +11,20 @@ pipeline {
             }
         }
 
-        stage('Build') {
+        stage('Validate Project Files') {
             steps {
-                echo 'Preparing Student Task Management System'
-                bat 'dir'
+                bat '''
+                    if not exist index.html exit /b 1
+                    if not exist css\\ exit /b 1
+                    if not exist js\\ exit /b 1
+                    echo All project files are present!
+                '''
             }
         }
 
         stage('Build Success') {
             steps {
-                echo 'Jenkins pipeline executed successfully!'
+                echo 'Jenkins CI pipeline executed successfully!'
             }
         }
     }
