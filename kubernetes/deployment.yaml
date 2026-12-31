@@ -1,0 +1,28 @@
+
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: student-task-management
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: student-task-management
+
+  template:
+    metadata:
+      labels:
+        app: student-task-management
+
+    spec:
+      containers:
+        - name: student-task-management
+          image: misha2006d/student-task-management:v1
+          imagePullPolicy: Always
+
+          ports:
+            - containerPort: 80
+              protocol: TCP
